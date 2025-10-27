@@ -1,18 +1,33 @@
+import mercados.*
 import wollok.game.*
 import personaje.*
 import cultivos.*
 
 program farmville {
-	//  CONFIG	
-	game.title("La granja")
-	game.height(10)
-	game.width(10)
-	game.ground("ground.png")
+    //CONFIG
+    game.title("La granja")
+    game.height(10)
+    game.width(10)
+    game.ground("ground.png")
 
-	//  VISUALES
- 	game.addVisualCharacter(personaje)
- 	game.addVisual(new Maiz()) // Se agrega a modo de prueba
- 	
- 	//  COMIENZA
-	game.start()
+    //VISUALES
+    game.addVisual(new Mercado(position = game.at(2, 8), monedas = 1000))
+    game.addVisual(new Mercado(position = game.at(8, 5), monedas = 500))
+    game.addVisual(new Mercado(position = game.at(1, 1), monedas = 80))
+    game.addVisualCharacter(personaje)
+
+    keyboard.m().onPressDo({personaje.sembrarMaiz()})
+    keyboard.t().onPressDo({personaje.sembrarTrigo()})
+    keyboard.o().onPressDo({personaje.sembrarTomaco()})
+    keyboard.r().onPressDo({personaje.regar()})
+    keyboard.c().onPressDo({personaje.cosechar()})
+    keyboard.v().onPressDo({personaje.vender()})
+    keyboard.space().onPressDo({game.say (personaje,
+        "Tengo " + personaje.cantidadDeMonedas() + " monedas, y "
+            + personaje.listaDeVenta().size() + " planta/s para vender.")})
+    keyboard.a().onPressDo({personaje.ponerAspersor()})
+    game.onTick(1000, "regar con aspersor", {personaje.activarAspersor()})
+
+    //COMIENZA
+    game.start()
 }
