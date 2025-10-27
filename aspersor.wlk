@@ -3,8 +3,8 @@ import personaje.*
 import cultivos.*
 
 class Aspersor {
-    var property image = "aspersor.png"
-    var property position = game.at(personaje.position().x(), personaje.position().y()) 
+    var property image
+    var property position  
     const property direccionesLimitrofes = []
 
     method initialize() {
@@ -40,7 +40,6 @@ class Aspersor {
     }
 
     method regar() {
-        var mensaje = "No se puede regar con un aspersor al lado de otro"
-        game.say(personaje, mensaje)
+        
     }
 }

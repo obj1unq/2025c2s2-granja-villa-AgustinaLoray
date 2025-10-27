@@ -11,13 +11,12 @@ object personaje {
 
     method sembrarMaiz() {
     self.validarPoderPlantar()
-    game.addVisual(new Maiz(position = self.position()))
-
+    game.addVisual(maizBebe)
     }
 
     method sembrarTrigo() {
     self.validarPoderPlantar()
-    game.addVisual(new Trigo(position = self.position()))
+    game.addVisual(new TrigoEtapa0 (position = self.position()))
 
     }
 
@@ -53,8 +52,8 @@ object personaje {
     }
 
     method vender() {
-        self.validarPoderVender1()
-        self.validarPoderVender2()
+        self.validarSiEstoyEnUnMercado()
+        self.validarSiElMercadoTieneSuficientesMonedas()
         const mercadoActual = self.mercadoEnMiPosicion()
         const precioTotal = self.precioTotalDeVenta()
         mercadoActual.comprar(self.listaDeVenta(), precioTotal)
@@ -76,7 +75,7 @@ object personaje {
         return self.listaDeVenta().sum({unCultivo => unCultivo.precio()})
     }
 
-    method validarPoderVender1() {
+    method validarSiEstoyEnUnMercado() {
         if (not self.estoyEnUnMercado())
             {self.error("No puedo vender, no estoy en un mercado")}
     }
@@ -85,7 +84,7 @@ object personaje {
         return game.getObjectsIn(self.position()).any({objeto => objeto.esUnMercado()})
     }
 
-    method validarPoderVender2() {
+    method validarSiElMercadoTieneSuficientesMonedas() {
         var mercadoEnMiPos = self.mercadoEnMiPosicion()
         if (not (mercadoEnMiPos.monedas() >= self.precioTotalDeVenta()))
             {self.error("El mercado no tiene suficientes monedas")}
@@ -96,7 +95,7 @@ object personaje {
     }
 
     method ponerAspersor() {
-        const aspersor = new Aspersor(position = self.position())
+        const aspersor = new Aspersor(position = self.position(), image = "aspersor.png")
         game.addVisual(aspersor)
         aspersores.add(aspersor)
     }
